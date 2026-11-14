@@ -1,4 +1,4 @@
-FROM docker.io/library/postgres:18.4
+FROM docker.io/library/postgres:18.7
 
 # Install PostGIS extension
 RUN apt-get update \
