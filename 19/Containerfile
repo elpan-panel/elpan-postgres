@@ -1,0 +1,8 @@
+FROM docker.io/library/postgres:19.0
+
+# Install PostGIS extension (pgdg's build for this major version)
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        postgresql-19-postgis-3 \
+        postgresql-19-postgis-3-scripts \
+    && rm -rf /var/lib/apt/lists/*

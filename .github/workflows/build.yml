@@ -65,9 +65,9 @@ jobs:
 
       - name: Generate Containerfile
         run: |
-          sed "s/{{ upstream_tag }}/${{ steps.meta.outputs.upstream_tag }}/g" Containerfile.template > ${{ matrix.version }}/Containerfile
-          sed -i "s/postgresql-[0-9]\+-postgis-3/postgresql-${{ steps.meta.outputs.major_version }}-postgis-3/g" ${{ matrix.version }}/Containerfile
-          sed -i "s/postgresql-[0-9]\+-postgis-3-scripts/postgresql-${{ steps.meta.outputs.major_version }}-postgis-3-scripts/g" ${{ matrix.version }}/Containerfile
+          sed -e "s/{{ upstream_tag }}/${{ steps.meta.outputs.upstream_tag }}/g" \
+              -e "s/{{ major_version }}/${{ steps.meta.outputs.major_version }}/g" \
+              Containerfile.template > ${{ matrix.version }}/Containerfile
           echo "Generated Containerfile:"
           cat ${{ matrix.version }}/Containerfile
 
@@ -89,7 +89,7 @@ jobs:
           tags: |
             type=raw,value=${{ steps.meta.outputs.major_version }}
             type=raw,value=${{ steps.meta.outputs.upstream_tag }}
-            type=raw,value=latest,enable=${{ matrix.version == '18' }}
+            type=raw,value=latest,enable=${{ matrix.version == '19' }}
 
       - name: Build and push Docker image
         uses: docker/build-push-action@v5
